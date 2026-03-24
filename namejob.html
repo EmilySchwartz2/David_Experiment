@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>My experiment</title>
+  <script src="https://unpkg.com/jspsych@8.2.2"></script>
+  <script src="/plugin-html-keyboard-responseindex.browser.min.js"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-image-keyboard-response@2.1.0"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-preload@2.1.0"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-survey-html-form@1.0.3"></script>
+  <link href="https://unpkg.com/jspsych@8.2.2/css/jspsych.css" rel="stylesheet" type="text/css" />
+  <link href="davidstyle.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body></body>
+<script>
+
+    /* This experiment is for warmth. Do warm jobs go with warm names? */
+
+    /* initialize jsPsych */
+    var jsPsych = initJsPsych(
+      {
+        on_finish: () => jsPsych.data.get().localSave('csv', 'debug_data.csv'),
+        }
+    );
+
+    /* create timeline */
+    var timeline = [];
+
+    /* define consent trial */
+    var consent = {
+      type: jsPsychSurveyHtmlForm,
+      html: `
+        <div class="consentFormDiv">
+          <p><strong>Study Title:</strong> Who Will You Hire? It's Your Choice!</p>
+          <p></p>
+          <p><strong>Name and Contact Information of Researchers:</strong> Emily Schwartz, Carleton University, Department of Psychology</p>
+          <p>Email: emilyschwartz@cmail.carleton.ca</p>
+          <p></p>
+          <p>Veronica Bodea, Carleton University, Department of Psychology</p>
+          <p>Email: veronicabodea@cmail.carleton.ca</p>
+          <p></p>
+          <p>Supervisor: Dr. David Sidhu, Carleton University, Department of Psychology</p>
+          <p>Email: davidsidhu@cunet.carleton.ca</p>
+          <p></p>
+          <p><strong>Carleton University Project Clearance</strong></p>
+          <p><strong>Clearance #: </strong>125918</p>
+          <p><strong>Study Clearance Date:</strong></p>
+          <p></p>
+          <p><strong>Invitation:</strong> You are invited to take part in a research study titled 
+          "Who Will You Hire? It's Your Choice!". The information provided here is intended to help
+          you understand what the study involves so that you can decide whether you want to participate.
+          Your participation in this study is completely voluntary, and choosing not to participate will
+          not affect you in any way. Please take your time to read this form carefully, and feel free to
+          ask any questions before making your decision.</p>
+          <p></p>
+          <p><strong>What is the purpose of the study?</strong> This study aims to investigate the factors
+          that influence hiring decisions. This study will help researchers better understand how candidates'
+          names influence hiring decisions.</p>
+          <p></p>
+          <p><strong>What will I be asked to do?</strong> If you choose to participate, you will complete an
+          online, computer-based decision-making task. During the task, you will be responding to a series
+          of two-alternative forced-choice questions. In each question, you will be presented with a job title,
+          in addition to the names of two candidates applying for the job. Your task will be to decide which of
+          the two candidates you would expect to be a better fit for the job, just based on their names. The
+          entire session, including instructions, is expected to take less than 30 minutes.</p>
+          <p></p>
+          <p><strong>Eligibility:</strong> We ask that if you choose to participate, that you are fluent in
+          English and have normal or corrected-to-normal visual acuity.</p>
+          <p></p>
+          <p><strong>Risks and Inconveniences:</strong> We do not anticipate any risks to participating in this study.</p>
+          <p></p>
+          <p><strong>Possible Benefits:</strong> You may not receive any direct benefit from your participation in
+          this study. However, your participation may allow researchers to better understand the factors associated with
+          candidates' names that influence hiring decisions.</p>
+          <p></p>
+          <p><strong>Compensations/Incentives:</strong> You will receive 0.25% course credit for particcipating
+          in this study. If you choose to withdraw at any point, you will still receive the full credit.</p>
+          <p></p>
+          <p><strong>No waiver of your rights:</strong> By signing this form, you are not waiving any rights or
+          releasing the researchers from any liability.</p>
+          <p><strong>Withdrawing from the study:</strong> You may withdraw consent and end participation at any time.
+          If you choose to withdraw during the study, all information collected from you before your withdrawal will
+          still be used. If you decide that you would like your data deleted, you may email the experimenters This is
+          possible up until the final day of the semester in which you participated. If you participated in the winter
+          semester, the last day to withdraw is April 8th, 2026. If you participated in the summer semester, the last
+          day to withdraw is August 14th, 2026.</p>
+          <p></p>
+          <p><strong>Confidentiality:</strong> We will remove all identifying information from downloaded data as soon
+          as possible, which will be after the semester in which you participate. We will treat your personal information
+          as confidential, although absolute privacy cannot be guaranteed. No information that discloses your identity will
+          be released or published without your specific consent. Research records may be accessed by the Carleton University
+          Ethics Board to ensure continuing ethics compliance. The results of this study may be published or presented at
+          an academic conference or meeting, published in a manuscript, or otherwise shared with the academic community, but
+          the data will be presented so that it will not be possible to identify any participants unless you give your express
+          consent. Anonymized data will be shared publicly. The data used for secondary analyses (i.e., for purposes unrelated
+          to this study). For the portion of the experiment taking part on Pavlovia, your data will be stored and protected by
+          Pavlovia, in a server located in France, but may be disclosed via a court order or data breach.</p>
+          <p></p>
+          <p><strong>Data Retention:</strong> Data will be kept on a password protected server. Anonymized data will be made
+          publicly available on freely accessible websites (e.g., OSF) and shared with any interested parties. Anonymized data
+          will be stored indefinitely.</p>
+          <p></p>
+          <p><strong>New information during the study:</strong> In the event that any changes could affect your decision to continue
+          participating in this study, you will be promptly informed.</p>
+          <p><strong>Ethics Review:</strong> This project was reviewed and cleared by the Carleton University Research Ethics Board
+          B. If you have any ethical concerns with this study, please contact Carleton University Research Ethics Board (by phone at
+          613-520-6200 ext. 2517 or by email at ethics@carleton.ca).<p>
+        `,
+    };
+    timeline.push(consent);
+
+    /* Consent form trial */
+    const consentForm = {
+      type: jsPsychSurveyHtmlForm,
+      preamble: `
+        <p><strong>Statement of Consent</strong></p>
+        <p>By checking the box below, you agree to participate.</p>
+        `,
+      html: `
+        <p><label><input name="I_Consent" type="checkbox" id="consentBox" /> I consent</label></p>
+        `,
+      button_label: "Continue",
+
+      on_load: function () {
+        const consentBox = document.getElementById('consentBox');
+        const continueButton = document.getElementById('jspsych-survey-html-form-next');
+
+        // Disable the button initially
+        continueButton.disabled = true;
+
+        // Enable the button only if both fields are valid
+        function validate() {
+          if (consentBox.checked) {
+            continueButton.disabled = false;
+          } else {
+            continueButton.disabled = true;
+          }
+        }
+
+      // Listen for input changes
+      consentBox.addEventListener('change', validate);
+    }
+  };
+
+  timeline.push(consentForm);
+
+      /* define first instructions trial */
+
+  var instructions1 = {
+    type: jsPsychSurveyHtmlForm,
+    html: `
+      <div style="max-width: 60vw;">
+      <p><strong>Please read the following instructions carefully.</strong></p>
+      <p></p>
+      <p>In this study, you will be presented with a series of job titles.
+      You will also be shown the names of two candidates applying to each job.
+      Your task will be to decide which of the two candidates you would expect
+      to be a better fit for the job, just based on their names.</p>
+      `,
+    button_label: "Continue",     
+  };
+
+  timeline.push(instructions1);
+
+      /* define second instructions trial */
+
+      var instructions2 = {
+        type: jsPsychSurveyHtmlForm,
+        html: `
+          <p>There are no right or wrong answers, so just go with your first instinct.</p>
+        `,  
+      };
+      timeline.push(instructions2);
+
+    //   /* define third instructions trial. this shall be ready once trials are made. */
+
+    // //   var instructions3 = {
+    // //     type: jsPsychSurveyHtmlForm,
+    // //     html: `
+    // //     <p>The decision screen will look like this:</p>
+    // //     <img style=" border: 3px solid black;width:60vw;"src="img/examplepic.png" alt="Get Ready" />
+    // //     `,    
+    // //   };
+    // //   timeline.push(instructions3);
+
+      /* keyboard f and j */
+      
+      var keyboardreadyprompt = {
+      type: jsPsychHtmlKeyboardResponse,
+      stimulus: `
+      
+      <div style "font-size:40px;">
+        <p>Place your hands over the F and J keys.</p>
+        <p>You will use these keys to submit your responses.</p>
+        <img src="img/keyboardprompt.gif" alt="Get Ready" style="width:60vw:"/>
+      </div?
+      `
+      ,
+      choices: "NO_KEYS",
+      trial_duration: 11000  
+    };
+    timeline.push(keyboardreadyprompt);
+
+    // experimental trials
+    // fixation cross
+
+    var fixation = {
+      type: jsPsychHtmlKeyboardResponse,
+      stimulus: '<div style="font-size:60px;">+</div',
+      choices: "NO_KEYS",
+      trial_duration: 1000
+    };
+
+    // participant response with two options
+    const participantResponseTemplate = (job, name1, name2) => `
+    <div style="font-size:30px;">
+      <p>Who would be a better candidate for the following job?</p>
+      <p></p>
+      <p></p>
+      <p><strong>${job}</strong></p>
+      <table class ="participantResponseTable">
+        <tr>
+          <td class="option"><span>${name1}</span><br/></td>
+          <td class="divider"></td>
+          <td class="option"><span>${name2}</span><br/></td>
+        </tr>
+        <tr>
+          <td><span class="participantResponseKeyNudge">(Click F)</span></td>
+          <td></td>
+          <td><span class="participantResponseKeyNudge">(Click J)</span><td>
+        </tr>                
+      </table>
+    </div>
+    `;
+
+          /*<tr>
+          <td class="job"><span>${job}</span><br/></td>
+        </tr>*/
+
+    var participantResponse = {
+      type: jsPsychHtmlKeyboardResponse,
+      stimulus: function () {
+        return participantResponseTemplate(
+          jsPsych.evaluateTimelineVariable('job'),  
+          jsPsych.evaluateTimelineVariable('name1'),
+          jsPsych.evaluateTimelineVariable('name2')  
+        );
+      },
+      
+      choices: ['f', 'j'],
+      response_start_time: 1000,
+      data: { task: jsPsych.timelineVariable('dataName') }
+    };
+
+/* nested array of name pairs*/
+
+    var fempairs = [["Anne", "Rita"], ["Joanna", "Erica"], ["June", "Etta"],
+                    ["Lanah", "Patty"], ["Laurel", "Christie"], ["Lauren", "Katie"],
+                    ["Lois", "Kasey"], ["Luna", "Petra"], ["Mara", "Kathy"],
+                    ["Marla", "Katia"], ["Megan", "Kate"], ["Mona", "Trista"],
+                    ["Myah", "Tracy"], ["Noelle", "Pippa"], ["Noah", "Tessa"],
+                    ["Nya", "Loa"], ["Renee", "Greta"], ["Rosanne", "Yvette"]
+                 ];
+    
+    var mascpairs = [["Abel", "Eric"], ["Allen", "Hector"], ["Lewis", "Chris"],
+                     ["Linus", "Curtis"], ["Lorne", "Kirk"], ["Lou", "Ted"],
+                     ["Lyle", "Titus"], ["Miles", "Tucker"], ["Milo", "Tate"],
+                     ["Morris", "Terry"], ["Moses", "Pierce"], ["Nathan", "Carter"],
+                     ["Noam", "Kip"], ["Noel", "Kurt"], ["Owen", "Jack"],
+                     ["Ronin", "Victor"], ["Warren", "Garrett"], ["Will", "Zach"]
+                  ];
+
+    /* new array with shuffled female name pairs */
+
+    var shuffledfemnames = jsPsych.randomization.shuffleNoRepeats(fempairs);
+
+    /* new array with shuffled male name pairs */
+
+    var shuffledmascnames = jsPsych.randomization.shuffleNoRepeats(mascpairs);
+
+    /* array of jobs */
+
+    var jobs = [
+      'Politician',
+      'Lawyer',
+      'C.E.O.',
+      'Taxi Driver',
+      'Salesperson',
+      'Customer Service',
+      'Mechanic',
+      'Financial Advisor',
+      'Truck Driver',
+      'Secretary',
+      'Medical Assistant',
+      'Pilot',
+      'Farmer',
+      'Vet',
+      'Paramedic',
+      'Childcare Worker',
+      'Firefighter',
+      'Nurse'
+    ];
+
+    /* new array with shuffled jobs */
+
+    var shuffledjobs = jsPsych.randomization.shuffleNoRepeats(jobs);
+
+    /* trials */
+
+    var trials = {
+      timeline: [fixation, participantResponse],
+      timeline_variables: [
+        {dataName: "Q1",
+          name1: shuffledfemnames[0][0],
+          name2: shuffledfemnames[0][1],
+          job: shuffledjobs[0]
+        },
+        {dataName: "Q2",
+          name1: shuffledfemnames[1][0],
+          name2: shuffledfemnames[1][1],
+          job: shuffledjobs[1]
+        },
+        {dataName: "Q3",
+          name1: shuffledfemnames[2][0],
+          name2: shuffledfemnames[2][1],
+          job: shuffledjobs[2]
+        },
+        {dataName: "Q4",
+          name1: shuffledfemnames[3][0],
+          name2: shuffledfemnames[3][1],
+          job: shuffledjobs[3]
+        },
+        {dataName: "Q5",
+          name1: shuffledfemnames[4][0],
+          name2: shuffledfemnames[4][1],
+          job: shuffledjobs[4]
+        },
+        {dataName: "Q6",
+          name1: shuffledfemnames[5][0],
+          name2: shuffledfemnames[5][1],
+          job: shuffledjobs[5]
+        },
+        {dataName: "Q7",
+          name1: shuffledfemnames[6][0],
+          name2: shuffledfemnames[6][1],
+          job: shuffledjobs[6]
+        },
+        {dataName: "Q8",
+          name1: shuffledfemnames[7][0],
+          name2: shuffledfemnames[7][1],
+          job: shuffledjobs[7]
+        },
+        {dataName: "Q9",
+          name1: shuffledfemnames[8][0],
+          name2: shuffledfemnames[8][1],
+          job: shuffledjobs[8]
+        },
+        {dataName: "Q10",
+          name1: shuffledfemnames[9][0],
+          name2: shuffledfemnames[9][1],
+          job: shuffledjobs[9]
+        },
+        {dataName: "Q11",
+          name1: shuffledfemnames[10][0],
+          name2: shuffledfemnames[10][1],
+          job: shuffledjobs[10]
+        },
+        {dataName: "Q12",
+          name1: shuffledfemnames[11][0],
+          name2: shuffledfemnames[11][1],
+          job: shuffledjobs[11]
+        },
+        {dataName: "Q13",
+          name1: shuffledfemnames[12][0],
+          name2: shuffledfemnames[12][1],
+          job: shuffledjobs[12]
+        },
+        {dataName: "Q14",
+          name1: shuffledfemnames[13][0],
+          name2: shuffledfemnames[13][1],
+          job: shuffledjobs[13]
+        },
+        {dataName: "Q15",
+          name1: shuffledfemnames[14][0],
+          name2: shuffledfemnames[14][1],
+          job: shuffledjobs[14]
+        },
+        {dataName: "Q16",
+          name1: shuffledfemnames[15][0],
+          name2: shuffledfemnames[15][1],
+          job: shuffledjobs[15]
+        },
+        {dataName: "Q17",
+          name1: shuffledfemnames[16][0],
+          name2: shuffledfemnames[16][1],
+          job: shuffledjobs[16]
+        },
+        {dataName: "Q18",
+          name1: shuffledfemnames[17][0],
+          name2: shuffledfemnames[17][1],
+          job: shuffledjobs[17]
+        },
+        {dataName: "Q19",
+          name1: shuffledmascnames[0][0],
+          name2: shuffledmascnames[0][1],
+          job: shuffledjobs[0]
+        },
+        {dataName: "Q20",
+          name1: shuffledmascnames[1][0],
+          name2: shuffledmascnames[1][1],
+          job: shuffledjobs[1]
+        },
+        {dataName: "Q21",
+          name1: shuffledmascnames[2][0],
+          name2: shuffledmascnames[2][1],
+          job: shuffledjobs[2]
+        },
+        {dataName: "Q22",
+          name1: shuffledmascnames[3][0],
+          name2: shuffledmascnames[3][1],
+          job: shuffledjobs[3]
+        },
+        {dataName: "Q23",
+          name1: shuffledmascnames[4][0],
+          name2: shuffledmascnames[4][1],
+          job: shuffledjobs[4]
+        },
+        {dataName: "Q24",
+          name1: shuffledmascnames[5][0],
+          name2: shuffledmascnames[5][1],
+          job: shuffledjobs[5]
+        },
+        {dataName: "Q25",
+          name1: shuffledmascnames[6][0],
+          name2: shuffledmascnames[6][1],
+          job: shuffledjobs[6]
+        },
+        {dataName: "Q26",
+          name1: shuffledmascnames[7][0],
+          name2: shuffledmascnames[7][1],
+          job: shuffledjobs[7]
+        },
+        {dataName: "Q27",
+          name1: shuffledmascnames[8][0],
+          name2: shuffledmascnames[8][1],
+          job: shuffledjobs[8]
+        },
+        {dataName: "Q28",
+          name1: shuffledmascnames[9][0],
+          name2: shuffledmascnames[9][1],
+          job: shuffledjobs[9]
+        },
+        {dataName: "Q29",
+          name1: shuffledmascnames[10][0],
+          name2: shuffledmascnames[10][1],
+          job: shuffledjobs[10]
+        },
+        {dataName: "Q30",
+          name1: shuffledmascnames[11][0],
+          name2: shuffledmascnames[11][1],
+          job: shuffledjobs[11]
+        },
+        {dataName: "Q31",
+          name1: shuffledmascnames[12][0],
+          name2: shuffledmascnames[12][1],
+          job: shuffledjobs[12]
+        },
+        {dataName: "Q32",
+          name1: shuffledmascnames[13][0],
+          name2: shuffledmascnames[13][1],
+          job: shuffledjobs[13]
+        },
+        {dataName: "Q33",
+          name1: shuffledmascnames[14][0],
+          name2: shuffledmascnames[14][1],
+          job: shuffledjobs[14]
+        },
+        {dataName: "Q34",
+          name1: shuffledmascnames[15][0],
+          name2: shuffledmascnames[15][1],
+          job: shuffledjobs[15]
+        },
+        {dataname: "Q35",
+          name1: shuffledmascnames[16][0],
+          name2: shuffledmascnames[16][1],
+          job: shuffledjobs[16]
+        },
+        {dataname: "Q36",
+          name1: shuffledmascnames[17][0],
+          name2: shuffledmascnames[17][1],
+          job: shuffledjobs[17]
+        }
+      ]         
+    };
+    
+    timeline.push(trials);
+
+
+    /* start the experiment */
+    jsPsych.run(timeline);
+
+</script>
+</html>

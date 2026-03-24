@@ -1,0 +1,25 @@
+.consentFormDiv{
+max-width: 60vw; margin-top: 10vh; margin-bottom: 1vh;
+
+}
+
+.participantResponseKeyNudge {
+    font-size: 25px;
+    color: gray
+}
+
+.participantResponseTable .divider {
+    width: 5vw;
+}
+
+
+.participantResponseTable .option {
+    width: 30vw;
+    text-align: center;
+}
+
+.participantResponseTable {
+   border-collapse: separate;
+   border-spacing: 0 20px;
+   width: 100%;
+}
